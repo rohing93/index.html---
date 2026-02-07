@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    margin:0;
+    background:#0b0b0b;
+    color:#fff;
+    overflow:hidden;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    width:100vw;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+}
+
+.active{display:flex;}
+
+h1{
+    font-size:clamp(1.6rem,4vw,2.6rem);
+    margin-bottom:40px;
+    padding:0 15px;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    gap:30px;
+    align-items:center;
+    transition:gap 0.3s ease;
+    z-index:5;
+}
+
+button{
+    padding:15px 28px;
+    font-size:1.1rem;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    transition:transform 0.35s ease;
+    white-space:nowrap;
+}
+
+#yesBtn{
+    background:#2ecc71;
+    color:#000;
+    font-weight:bold;
+}
+
+#noBtn{
+    background:#e74c3c;
+    color:#fff;
+}
+
+/* Falling hearts */
+.heart{
+    position:absolute;
+    top:-20px;
+    color:red;
+    font-size:20px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+/* PAGE 2 */
+#page2{
+    background:#ffe6ef;
+    padding:20px 0;
+}
+
+/* BIG HEART WITH NAMES */
+.big-heart{
+    width:220px;
+    height:200px;
+    background:#ff4d6d;
+    position:relative;
+    transform:rotate(-45deg);
+    margin-bottom:30px;
+    animation:pulse 2s infinite;
+}
+
+.big-heart::before,
+.big-heart::after{
+    content:"";
+    width:220px;
+    height:200px;
+    background:#ff4d6d;
+    border-radius:50%;
+    position:absolute;
+}
+
+.big-heart::before{
+    top:-110px;
+    left:0;
+}
+
+.big-heart::after{
+    left:110px;
+    top:0;
+}
+
+.heart-text{
+    position:absolute;
+    width:100%;
+    height:100%;
+    transform:rotate(45deg);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    font-weight:bold;
+}
+
+.heart-text span{
+    font-size:1.4rem;
+}
+
+@keyframes pulse{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.05);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+/* Card */
+.card{
+    background:#fff;
+    color:#000;
+    width:90%;
+    max-width:900px;
+    border-radius:22px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    animation:fadeIn 0.8s ease;
+}
+
+.card img{
+    width:50%;
+    object-fit:cover;
+}
+
+.card-content{
+    width:50%;
+    padding:35px;
+    font-size:1.1rem;
+    line-height:1.7;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.95);}
+    to{opacity:1;transform:scale(1);}
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    top:-10px;
+    animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+    to{transform:translateY(110vh) rotate(720deg);}
+}
+
+@media(max-width:768px){
+    .card{flex-direction:column;}
+    .card img,.card-content{width:100%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Sneha, Will u be mine till the eternity? 😭👉👈</h1>
+    <div class="buttons" id="btnWrap">
+        <button id="yesBtn">Yes off-course ❤️</button>
+        <button id="noBtn">No 😏</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+    <!-- HEART WITH NAMES -->
+    <div class="big-heart">
+        <div class="heart-text">
+            <span>Rohit ❤️ Sneha</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://share.google/cUPz2nIbGSwkSWQUk">
+        <div class="card-content">
+            From now onwards, U r oficially mine forever ❤️.<br><br>
+            Wear this 💍 of my name in ur ring finger.<br><br>
+            Congratulations we r oficially engaged now and this bond can never be broken.<br><br>
+            Now that u r oficially mine, show me ur face 😭😭😭🙏🙏
+        </div>
+    </div>
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const btnWrap=document.getElementById("btnWrap");
+
+const noTexts=[
+    "r u sure?",
+    "Really? 🥺",
+    "Mera dil mat todo na yar 🥲",
+    "Ab maan bhi jao na 🙏",
+    "Ab haa bol do na 😭"
+];
+
+let noClicks=0;
+let scale=1;
+
+yesBtn.onclick=()=>{
+    page1.classList.remove("active");
+    page2.classList.add("active");
+    confetti();
+};
+
+noBtn.onclick=()=>{
+    scale+=0.35;
+    yesBtn.style.transform=`scale(${scale})`;
+    btnWrap.style.gap = 30 + scale*15 + "px";
+
+    if(noClicks < noTexts.length){
+        noBtn.textContent=noTexts[noClicks++];
+    }else{
+        noBtn.style.display="none";
+    }
+};
+
+/* Falling hearts */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},200);
+
+/* Confetti */
+function confetti(){
+    for(let i=0;i<150;i++){
+        const c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+        c.style.animationDuration=3+Math.random()*3+"s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),6000);
+    }
+}
+</script>
+
+</body>
+  </html>
